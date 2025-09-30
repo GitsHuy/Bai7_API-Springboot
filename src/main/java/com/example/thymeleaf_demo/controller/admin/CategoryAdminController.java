@@ -86,24 +86,24 @@ public class CategoryAdminController {
         return "redirect:/admin/categories";
     }
 
-    @PostMapping("/saveOrUpdate")
-    public String saveOrUpdate(Model model,
-                               @Valid @ModelAttribute("category") CategoryDto dto,
-                               BindingResult result,
-                               RedirectAttributes redirectAttributes) {
-        if (result.hasErrors()) {
-            return "admin/categories/addOrEdit";
-        }
-
-        Category entity = new Category();
-        BeanUtils.copyProperties(dto, entity);
-
-        categoryService.save(entity);
-
-        String message = dto.getIsEdit() ? "Cập nhật danh mục thành công!" : "Thêm mới danh mục thành công!";
-        redirectAttributes.addFlashAttribute("successMessage", message);
-        return "redirect:/admin/categories";
-    }
+//    @PostMapping("/saveOrUpdate")
+//    public String saveOrUpdate(Model model,
+//                               @Valid @ModelAttribute("category") CategoryDto dto,
+//                               BindingResult result,
+//                               RedirectAttributes redirectAttributes) {
+//        if (result.hasErrors()) {
+//            return "admin/categories/addOrEdit";
+//        }
+//
+//        Category entity = new Category();
+//        BeanUtils.copyProperties(dto, entity);
+//
+//        categoryService.save(entity);
+//
+//        String message = dto.getIsEdit() ? "Cập nhật danh mục thành công!" : "Thêm mới danh mục thành công!";
+//        redirectAttributes.addFlashAttribute("successMessage", message);
+//        return "redirect:/admin/categories";
+//    }
 
     @GetMapping("/delete/{categoryId}")
     public String delete(@PathVariable("categoryId") Long categoryId, RedirectAttributes redirectAttributes) {

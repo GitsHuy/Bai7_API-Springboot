@@ -1,43 +1,40 @@
-<!DOCTYPE html>
-<html lang="vi" xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{admin/layout}">
-<head>
-    <title th:text="${category.isEdit ? 'Chỉnh sửa Danh mục' : 'Thêm mới Danh mục'}"></title>
-</head>
-<body>
-<section layout:fragment="content">
-    <div class="col-lg-6 offset-lg-3 mt-4">
-        <form th:action="@{/admin/categories/saveOrUpdate}" method="post" th:object="${category}">
-            <div class="card">
+<section class="content">
+    <div class="container-fluid">
+        <form th:action="@{/admin/categories/saveOrUpdate}" method="post" 
+              th:object="${category}" enctype="multipart/form-data" id="categoryForm"> 
+            
+            <input type="hidden" th:field="*{categoryId}" /> 
+            
+            <div class="card card-primary">
                 <div class="card-header">
-                    <h2 th:text="${category.isEdit ? 'Chỉnh sửa Danh mục' : 'Thêm mới Danh mục'}"></h2>
+                    <h3 class="card-title" th:text="${category.isEdit ? 'Chỉnh sửa Danh mục' : 'Thêm mới Danh mục'}"></h3>
                 </div>
                 <div class="card-body">
-                    <input type="hidden" th:field="*{isEdit}">
-                    <input type="hidden" th:if="${category.isEdit}" th:field="*{categoryId}">
-
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Tên Danh mục</label>
-                        <input type="text" class="form-control" th:field="*{name}" id="name" aria-describedby="nameHelp">
-                        <small id="nameHelp" class="form-text text-danger"
-                               th:if="${#fields.hasErrors('name')}"
-                               th:errors="*{name}"></small>
+                    
+                    <div class="form-group">
+                        <label for="name">Tên danh mục:</label>
+                        <input type="text" class="form-control" th:field="*{name}" id="name" placeholder="Nhập tên danh mục">
+                        <small th:if="${#fields.hasErrors('name')}" class="form-text text-danger" th:errors="*{name}"></small>
                     </div>
+
+                    <div class="form-group">
+                        <label for="iconFile">Icon/Ảnh đại diện:</label>
+                        <input type="file" class="form-control-file" id="iconFile" name="iconFile" accept="image/*">
+                        
+                        <th:block th:if="${category.isEdit and category.currentIcon}">
+                            <p class="mt-2">Icon hiện tại:</p>
+                            <img th:src="@{'/images/' + ${category.currentIcon}}" width="50px" height="50px" alt="Icon" class="img-thumbnail" />
+                            </th:block>
+                    </div>
+                    
                 </div>
-                <div class="card-footer text-end">
-                    <a th:href="@{/admin/categories}" class="btn btn-secondary">
-                        <i class="fas fa-arrow-left"></i> Quay lại
-                    </a>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save"></i>
-                        <span th:text="${category.isEdit ? 'Cập nhật' : 'Lưu'}"></span>
-                    </button>
+                <div class="card-footer">
+                    <button type="submit" id="submitBtn" class="btn btn-primary">Lưu (AJAX)</button> 
+                    <a th:href="@{/admin/categories}" class="btn btn-secondary">Quay lại</a>
                 </div>
             </div>
         </form>
     </div>
 </section>
-</body>
-</html>
 
+<script th:src="@{/admin/js/category-ajax.js}"></script>
