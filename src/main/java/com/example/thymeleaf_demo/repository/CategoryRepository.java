@@ -8,7 +8,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, Long> {
-    // Spring Data JPA tự động tạo câu lệnh query cho phương thức này
     Page<Category> findByNameContaining(String name, Pageable pageable);
 }
-

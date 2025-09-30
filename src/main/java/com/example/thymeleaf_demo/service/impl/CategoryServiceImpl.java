@@ -3,7 +3,7 @@ package com.example.thymeleaf_demo.service.impl;
 import com.example.thymeleaf_demo.entity.Category;
 import com.example.thymeleaf_demo.repository.CategoryRepository;
 import com.example.thymeleaf_demo.service.CategoryService;
-import com.example.thymeleaf_demo.service.IStorageService; // <-- Bổ sung
+import com.example.thymeleaf_demo.service.IStorageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,7 +21,7 @@ public class CategoryServiceImpl implements CategoryService {
     private CategoryRepository categoryRepository;
     
     @Autowired
-    private IStorageService storageService; // <-- Tiêm Storage Service
+    private IStorageService storageService; 
 
     @Override
     @Transactional
@@ -38,7 +38,7 @@ public class CategoryServiceImpl implements CategoryService {
             // Trường hợp sửa: Giữ lại tên icon cũ nếu không có file mới
             Optional<Category> existingCategory = categoryRepository.findById(category.getCategoryId());
             existingCategory.ifPresent(c -> {
-                if (category.getIcon() == null) { // Nếu form không gửi trường icon, giữ lại giá trị cũ
+                if (category.getIcon() == null) { 
                     category.setIcon(c.getIcon());
                 }
             });
@@ -53,9 +53,7 @@ public class CategoryServiceImpl implements CategoryService {
         return categoryRepository.findAll(); 
     }
 
-    // Các phương thức khác: deleteById, findById, findAll(Pageable), findByNameContaining giữ nguyên
     @Override
-    // ... (Các phương thức còn lại giữ nguyên)
     public void deleteById(Long id) {
          categoryRepository.deleteById(id);
     }

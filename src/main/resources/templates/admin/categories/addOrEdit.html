@@ -3,7 +3,7 @@
         <form th:action="@{/admin/categories/saveOrUpdate}" method="post" 
               th:object="${category}" enctype="multipart/form-data" id="categoryForm"> 
             
-            <input type="hidden" th:field="*{categoryId}" /> 
+            <input type="hidden" th:field="*{categoryId}" id="categoryId" /> 
             
             <div class="card card-primary">
                 <div class="card-header">
@@ -23,8 +23,8 @@
                         
                         <th:block th:if="${category.isEdit and category.currentIcon}">
                             <p class="mt-2">Icon hiện tại:</p>
-                            <img th:src="@{'/images/' + ${category.currentIcon}}" width="50px" height="50px" alt="Icon" class="img-thumbnail" />
-                            </th:block>
+                            <img th:src="@{'/upload-dir/' + ${category.currentIcon}}" width="50px" height="50px" alt="Icon" class="img-thumbnail" />
+                        </th:block>
                     </div>
                     
                 </div>

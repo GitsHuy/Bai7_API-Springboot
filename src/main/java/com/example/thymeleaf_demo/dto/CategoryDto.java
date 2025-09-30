@@ -16,11 +16,12 @@ public class CategoryDto {
     @NotEmpty(message = "Tên danh mục không được để trống")
     @Length(min = 3, message = "Tên danh mục phải có ít nhất 3 ký tự")
     private String name;
-    // THAY ĐỔI: Thêm trường để lưu tên icon đã tồn tại (dùng cho form sửa)
+    
+    // Trường lưu tên icon đã tồn tại (Được set từ Entity khi Sửa)
     private String currentIcon; 
 
-    // THAY ĐỔI: Thêm trường nhận file icon từ form/API
-    private MultipartFile iconFile;
+    // Trường nhận file icon từ form/API (Không cần nữa vì dùng FormData)
+    // private MultipartFile iconFile; 
+    
     private Boolean isEdit = false;
 }
-

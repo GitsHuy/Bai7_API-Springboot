@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import java.io.Serializable;
 import java.util.Date;
 
 @Data
@@ -12,38 +11,38 @@ import java.util.Date;
 @NoArgsConstructor
 @Entity
 @Table(name = "products")
-public class Product implements Serializable {
+public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long productId;
 
-    @Column(name = "product_name", length = 255, nullable = false, unique = true)
+    @Column(name = "product_name", length = 100, nullable = false, unique = true)
     private String name;
 
-    @Column(length = 255)
-    private String images; // Tên file ảnh (được lưu trong thư mục)
-
-    @Column(nullable = false)
+    @Column(name = "unit_price", nullable = false)
     private Double unitPrice;
 
-    @Column(nullable = false)
-    private Double discount; // Giá khuyến mãi
+    @Column(name = "discount", nullable = false)
+    private Double discount;
 
-    @Column(length = 1000)
+    @Column(name = "description", columnDefinition = "TEXT")
     private String description;
+    
+    @Column(name = "images", length = 255)
+    private String images;
 
-    @Column(nullable = false)
+    @Column(name = "quantity", nullable = false)
     private Integer quantity;
 
-    @Column(nullable = false)
+    @Column(name = "status", nullable = false)
     private Short status; // Ví dụ: 1-Active, 0-Inactive
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name = "create_date", nullable = false)
-    private Date createDate;
+    @Column(name = "create_date")
+    private Date createDate = new Date(); // Thiết lập giá trị mặc định
 
-    // --- Mối quan hệ Many-to-One với Category ---
+    // Mối quan hệ Many-to-One với Category
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id", nullable = false)
+    @JoinColumn(name = "category_id")
     private Category category;
 }

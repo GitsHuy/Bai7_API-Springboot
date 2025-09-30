@@ -1,6 +1,5 @@
 package com.example.thymeleaf_demo.service.impl;
 
-import com.example.thymeleaf_demo.entity.Category;
 import com.example.thymeleaf_demo.entity.Product;
 import com.example.thymeleaf_demo.repository.ProductRepository;
 import com.example.thymeleaf_demo.service.IStorageService;
@@ -23,13 +22,8 @@ public class ProductServiceImpl implements ProductService {
     @Autowired
     private ProductRepository productRepository;
     
-    // Bổ sung các Service cần thiết
     @Autowired
     private IStorageService storageService; 
-    
-    // Lưu ý: Cần tiêm CategoryService nếu bạn muốn kiểm tra Category ID có tồn tại không
-    // @Autowired 
-    // private CategoryService categoryService; 
 
     @Override
     @Transactional
@@ -40,16 +34,18 @@ public class ProductServiceImpl implements ProductService {
             UUID uuid = UUID.randomUUID();
             String storedFilename = storageService.getStorageFilename(imageFile, uuid.toString());
             
-            // Lưu file vào đĩa và cập nhật tên file vào Entity
             storageService.store(imageFile, storedFilename);
             product.setImages(storedFilename);
         } else if (product.getProductId() != null) {
             // Trường hợp sửa: Giữ lại tên ảnh cũ nếu không có file mới
             Optional<Product> existingProduct = productRepository.findById(product.getProductId());
-            existingProduct.ifPresent(p -> product.setImages(p.getImages()));
+            existingProduct.ifPresent(p -> {
+                if(product.getImages() == null) {
+                   product.setImages(p.getImages());
+                }
+            });
         }
         
-        // Thiết lập ngày tạo/cập nhật (chỉ set khi tạo mới hoặc bạn muốn theo dõi)
         if (product.getProductId() == null) {
              product.setCreateDate(new Date()); 
         }
@@ -59,7 +55,6 @@ public class ProductServiceImpl implements ProductService {
     
     @Override
     public List<Product> findAll() {
-        // Trả về tất cả Product, thường dùng cho API không phân trang
         return productRepository.findAll(); 
     }
 
@@ -68,7 +63,6 @@ public class ProductServiceImpl implements ProductService {
         productRepository.deleteById(id);
     }
     
-    // ... các phương thức khác ...
     @Override
     public Optional<Product> findById(Long id) {
         return productRepository.findById(id);
